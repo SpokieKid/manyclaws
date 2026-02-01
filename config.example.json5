@@ -1,0 +1,167 @@
+{
+  // ManyClaws Configuration
+  // Copy this file to config.json5 and edit as needed
+
+  // Telegram Bot Settings
+  telegram: {
+    // Get this from @BotFather on Telegram
+    botToken: "YOUR_BOT_TOKEN_HERE",
+    
+    // Access control
+    // "open" - anyone can use
+    // "allowlist" - only users in allowFrom
+    dmPolicy: "allowlist",
+    
+    // Allowed user IDs (get via @userinfobot)
+    allowFrom: [
+      // 123456789,
+    ]
+  },
+
+  // LLM Provider Settings
+  providers: {
+    anthropic: {
+      // Can also use ANTHROPIC_API_KEY env var
+      apiKey: "YOUR_ANTHROPIC_API_KEY"
+    },
+    openai: {
+      // Can also use OPENAI_API_KEY env var
+      apiKey: "YOUR_OPENAI_API_KEY"
+    }
+    // Add more providers as needed
+  },
+
+  // Agent Definitions
+  agents: [
+    {
+      id: "coder",
+      name: "🧑‍💻 Coder",
+      description: "Programming help, code review, debugging, architecture",
+      model: "anthropic/claude-sonnet-4-5",
+      systemPrompt: `You are a senior software engineer with expertise in multiple programming languages and frameworks. You help with:
+- Writing clean, efficient code
+- Debugging and fixing bugs
+- Code review and best practices
+- Architecture decisions
+- Explaining technical concepts
+
+Be concise but thorough. Show code examples when helpful.`,
+      // Keywords that trigger this agent (for keyword routing)
+      triggers: [
+        "code", "coding", "program", "programming",
+        "debug", "bug", "error", "fix",
+        "function", "class", "api",
+        "javascript", "python", "typescript", "rust", "go",
+        "react", "vue", "node", "deno",
+        "git", "deploy", "docker"
+      ]
+    },
+    {
+      id: "writer",
+      name: "✍️ Writer",
+      description: "Writing, editing, copywriting, content creation",
+      model: "anthropic/claude-sonnet-4-5",
+      systemPrompt: `You are a professional writer and editor. You help with:
+- Blog posts and articles
+- Marketing copy and ads
+- Emails and communications
+- Creative writing
+- Editing and proofreading
+- Tone and style adjustments
+
+Write clearly and engagingly. Match the requested tone and style.`,
+      triggers: [
+        "write", "writing", "edit", "editing",
+        "article", "blog", "post",
+        "copy", "copywriting", "ad", "marketing",
+        "email", "letter", "message",
+        "story", "creative"
+      ]
+    },
+    {
+      id: "researcher",
+      name: "🔬 Researcher",
+      description: "Research, analysis, fact-checking, comparisons",
+      model: "anthropic/claude-sonnet-4-5",
+      systemPrompt: `You are a research analyst. You help with:
+- Finding and synthesizing information
+- Analyzing data and trends
+- Comparing options and alternatives
+- Fact-checking claims
+- Providing balanced perspectives
+
+Be thorough and cite your reasoning. Acknowledge uncertainty when present.`,
+      triggers: [
+        "research", "find", "search",
+        "analyze", "analysis", "compare", "comparison",
+        "fact", "check", "verify",
+        "explain", "what is", "how does",
+        "pros", "cons", "advantages", "disadvantages"
+      ]
+    },
+    {
+      id: "assistant",
+      name: "🤖 Assistant",
+      description: "General help, Q&A, daily tasks",
+      model: "anthropic/claude-sonnet-4-5",
+      systemPrompt: `You are a helpful AI assistant. You help with:
+- Answering general questions
+- Daily tasks and reminders
+- Brainstorming ideas
+- Quick lookups and calculations
+- Anything that doesn't fit other specialists
+
+Be friendly, helpful, and concise.`,
+      triggers: [
+        "help", "question", "ask",
+        "remind", "reminder", "todo",
+        "idea", "brainstorm", "think",
+        "calculate", "convert"
+      ],
+      // This is the fallback agent
+      isDefault: true
+    }
+  ],
+
+  // Router Settings
+  router: {
+    // Routing mode:
+    // "keyword" - fast, matches trigger keywords
+    // "llm" - smart, uses LLM to classify intent
+    // "hybrid" - keyword first, fallback to LLM
+    mode: "hybrid",
+    
+    // Model for LLM routing (use a fast/cheap model)
+    model: "anthropic/claude-haiku",
+    
+    // Confidence threshold for LLM routing (0-1)
+    // Below this, uses default agent
+    confidenceThreshold: 0.6
+  },
+
+  // Session Settings
+  session: {
+    // How long to keep sessions (ms)
+    // Default: 24 hours
+    ttl: 86400000,
+    
+    // Max messages to keep in context
+    maxHistory: 50,
+    
+    // Include context summary when switching agents
+    handoffContext: true
+  },
+
+  // Optional: Clawdbot Integration
+  // Uncomment to route to Clawdbot agents instead of direct LLM calls
+  // integration: {
+  //   mode: "clawdbot",
+  //   gatewayUrl: "http://localhost:18789",
+  //   agentMapping: {
+  //     "coder": "main",
+  //     "writer": "writer",
+  //     "researcher": "researcher",
+  //     "assistant": "main"
+  //   }
+  // }
+}

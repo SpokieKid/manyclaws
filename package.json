@@ -1,0 +1,43 @@
+{
+  "name": "manyclaws",
+  "version": "0.1.0",
+  "description": "One Telegram Bot, Many AI Agents - An open-source Agent Hub built on OpenClaw",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "lint": "eslint src/",
+    "test": "node --test tests/"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "ai",
+    "agent",
+    "llm",
+    "openai",
+    "anthropic",
+    "clawdbot",
+    "openclaw",
+    "multi-agent"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SpokieKid/manyclaws.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "grammy": "^1.35.0",
+    "json5": "^2.2.3",
+    "anthropic": "^0.39.0",
+    "openai": "^4.77.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

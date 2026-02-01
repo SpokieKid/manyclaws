@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  manyclaws:
+    build: .
+    container_name: manyclaws
+    restart: unless-stopped
+    volumes:
+      - ./config.json5:/app/config.json5:ro
+      - manyclaws-data:/root/.manyclaws
+    environment:
+      - NODE_ENV=production
+      # Uncomment and set these, or use config.json5
+      # - TELEGRAM_BOT_TOKEN=your_token
+      # - ANTHROPIC_API_KEY=your_key
+      # - OPENAI_API_KEY=your_key
+
+volumes:
+  manyclaws-data:
